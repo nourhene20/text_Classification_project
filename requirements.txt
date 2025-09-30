@@ -1,4 +1,6 @@
-scikit-learn
-pandas
-joblib
-mlflow
+# Manipulation des données
+pandas==2.2.2
+scikit-learn==1.5.2
+
+# Gestion des données & pipelines
+dvc[all]==3.55.2
