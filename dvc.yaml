@@ -1,0 +1,17 @@
+stages:
+  preprocess:
+    cmd: python scripts/preprocess.py
+    deps:
+      - data/raw/archive/all_tickets_processed_improved_v3.csv
+      - scripts/preprocess.py
+    outs:
+      - data/cleaned/tickets_clean.csv
+
+  prepare:
+    cmd: python scripts/prepare.py
+    deps:
+      - data/cleaned/tickets_clean.csv
+      - scripts/prepare.py
+    outs:
+      - data/cleaned/train.csv
+      - data/cleaned/test.csv
