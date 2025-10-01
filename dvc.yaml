@@ -15,3 +15,23 @@ stages:
     outs:
       - data/cleaned/train.csv
       - data/cleaned/test.csv
+
+  vectorize:
+    cmd: python scripts/vectorize.py
+    deps:
+      - data/cleaned/train.csv
+      - data/cleaned/test.csv
+      - scripts/vectorize.py
+    outs:
+      - data/features/train_features.joblib
+      - data/features/test_features.joblib
+      - models/vectorizer.joblib
+
+  train_svm:
+    cmd: python scripts/train_svm.py
+    deps:
+      - data/features/train_features.joblib
+      - data/features/test_features.joblib
+      - scripts/train_svm.py
+    outs:
+      - models/svm_tfidf.joblib
