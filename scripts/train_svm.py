@@ -1,39 +1,41 @@
-import joblib
-import mlflow
-import mlflow.sklearn
+import pandas as pd
 from sklearn.svm import LinearSVC
 from sklearn.calibration import CalibratedClassifierCV
+import joblib
+from sklearn.pipeline import Pipeline
+import mlflow
 from sklearn.metrics import accuracy_score, f1_score
 
-# Charger données vectorisées
-X_train, y_train = joblib.load("data/features/train_features.joblib")
-X_test, y_test = joblib.load("data/features/test_features.joblib")
+# Charger vectorizer et données
+vectorizer = joblib.load("models/tfidf_vectorizer.joblib")
+train = pd.read_csv("data/cleaned/train.csv")
+test = pd.read_csv("data/cleaned/test.csv")
+X_train, y_train = train["Document"], train["Topic_group"]
+X_test, y_test = test["Document"], test["Topic_group"]
 
-# Suivi MLflow
-mlflow.set_experiment("CallCenterAI-TFIDF-SVM")
+# Transformer les textes
+X_train_tfidf = vectorizer.transform(X_train)
+X_test_tfidf = vectorizer.transform(X_test)
 
+# Entraîner SVM
+svc = CalibratedClassifierCV(LinearSVC())
+svc.fit(X_train_tfidf, y_train)
+
+# Évaluation
+y_pred = svc.predict(X_test_tfidf)
+accuracy = accuracy_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred, average='weighted')
+print("Accuracy:", accuracy)
+print("F1-score:", f1)
+
+# Log MLflow
+mlflow.set_experiment("CallCenterAI")
 with mlflow.start_run():
-    # Entraînement LinearSVC
-    base_svm = LinearSVC(random_state=42)
-    model = CalibratedClassifierCV(base_svm, cv=5)  # calibration pour proba
-    model.fit(X_train, y_train)
+    mlflow.log_param("model", "TF-IDF + SVM")
+    mlflow.log_metric("accuracy", accuracy)
+    mlflow.log_metric("f1_score", f1)
+    mlflow.sklearn.log_model(svc, "tfidf_svm_model")
 
-    # Prédictions
-    y_pred = model.predict(X_test)
-
-    # Évaluation
-    acc = accuracy_score(y_test, y_pred)
-    f1 = f1_score(y_test, y_pred, average="weighted")
-
-    print(f"✅ Accuracy: {acc:.4f}, F1: {f1:.4f}")
-
-    # Log MLflow
-    mlflow.log_param("model", "LinearSVC + TF-IDF")
-    mlflow.log_metric("accuracy", acc)
-    mlflow.log_metric("f1_weighted", f1)
-
-    # Sauvegarde du modèle
-    joblib.dump(model, "models/svm_tfidf.joblib")
-    mlflow.sklearn.log_model(model, "svm_model")
-
-print("✅ Modèle SVM entraîné et sauvegardé")
+# Sauvegarde locale
+joblib.dump(svc, "models/tfidf_svm_model.joblib")
+print("✅ Modèle SVM sauvegardé")

@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/nourh/text_classification_project/mlruns/268247366921205790/models/m-9d168c26e3954e53ad7a793de11bc5d0/artifacts
+creation_timestamp: 1759446480036
+experiment_id: '268247366921205790'
+last_updated_timestamp: 1759446486365
+model_id: m-9d168c26e3954e53ad7a793de11bc5d0
+model_type: null
+name: tfidf_svm_model
+source_run_id: 58694cdc2a03476c83108768d7319ca2
+status: 2
+status_message: null

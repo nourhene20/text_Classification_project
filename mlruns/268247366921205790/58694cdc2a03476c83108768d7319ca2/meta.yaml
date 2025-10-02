@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/nourh/text_classification_project/mlruns/268247366921205790/58694cdc2a03476c83108768d7319ca2/artifacts
+end_time: 1759446486372
+entry_point_name: ''
+experiment_id: '268247366921205790'
+lifecycle_stage: active
+run_id: 58694cdc2a03476c83108768d7319ca2
+run_name: masked-trout-703
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759446479956
+status: 3
+tags: []
+user_id: nourh
