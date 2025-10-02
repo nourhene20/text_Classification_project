@@ -36,3 +36,31 @@ stages:
       hash: md5
       md5: 2a3039965969e6d72c2aa8c729357863
       size: 11632889
+  vectorize:
+    cmd: python scripts/vectorize.py
+    deps:
+    - path: data/cleaned/test.csv
+      hash: md5
+      md5: 1d1e24c3090bd4f30a1f87275f948e73
+      size: 2936053
+    - path: data/cleaned/train.csv
+      hash: md5
+      md5: 2a3039965969e6d72c2aa8c729357863
+      size: 11632889
+    - path: scripts/vectorize.py
+      hash: md5
+      md5: 42f71c3a2b173329e815adbf5a0c1ead
+      size: 1076
+    outs:
+    - path: data/features/test_features.joblib
+      hash: md5
+      md5: 811f9c13bac5c1ee73e63b24ff223cec
+      size: 4058159
+    - path: data/features/train_features.joblib
+      hash: md5
+      md5: 5fca387e50fe78435f8313fee28080df
+      size: 16261690
+    - path: models/vectorizer.joblib
+      hash: md5
+      md5: 2179f9d46fa1c120873ebad192b63703
+      size: 411484
